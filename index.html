@@ -198,6 +198,26 @@
             .l7-canvas { min-height: 220px; }
             .slider-wrapper { width: 95%; padding: 10px 15px; }
         }
+
+        /* ===== NAVIGASI GLOBAL (per halaman) ===== */
+        .app-container { overflow: hidden; overflow: clip; }
+        .global-nav { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 14px rgba(15,23,42,0.06); position: sticky; bottom: 0; z-index: 30; }
+        .global-nav.visible { display: flex; }
+        .gn-indicator { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-align: center; line-height: 1.3; }
+        .gn-hint { font-size: 0.72rem; font-weight: 500; color: var(--warning); margin-top: 2px; }
+        .global-nav .btn-action { min-width: 130px; margin: 0; }
+        .global-nav .btn-action:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+        #btnPrev-l1, #btnPrev-l2, #btnPrev-l3,
+        #btnNext-l1, #btnNext-l2, #btnNext-l3,
+        #btnNextL4, #btnNextL5, #btnNextL6,
+        #btn-l7-next-t1, #btn-l7-next-t2, #btn-l7-next-t3, #btn-l7-finish { display: none !important; }
+        @media (max-width: 480px) { .global-nav { padding: 10px 12px; gap: 8px; } .global-nav .btn-action { min-width: 0; padding: 10px 12px; font-size: 0.9rem; } }
+        /* ===== PENGEMBANG ===== */
+        .dev-credits { position: relative; z-index: 1; margin: 0 30px 70px; padding: 18px 22px; background: rgba(255,255,255,0.9); border: 2px solid var(--border); border-radius: 16px; text-align: center; }
+        .dev-credits .dev-title { font-size: 0.85rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+        .dev-credits ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; }
+        .dev-credits li { background: var(--primary-light); color: var(--primary); font-weight: 600; font-size: 0.9rem; padding: 6px 14px; border-radius: 20px; }
+        @media (max-width: 480px) { .dev-credits { margin: 0 15px 70px; padding: 14px; } }
     </style>
 </head>
 <body>
@@ -281,14 +301,23 @@
             <p style="text-align: justify; line-height: 1.7; font-size: 1.05rem; color: #334155; max-width: 650px; margin: 0 auto; padding: 0 10px;">Selamat datang di <strong style="color: var(--primary);">PythaQuest</strong>! Mulailah petualangan seru untuk mengeksplorasi dan menemukan sendiri rahasia Teorema Pythagoras. Amati setiap petunjuk, selesaikan tantangan interaktif di setiap levelnya, dan buktikan bahwa kamu adalah seorang <strong style="color: var(--primary);">Pytha Explorer</strong> sejati!</p>
         </div>
         <div class="level-grid">
-            <div class="level-card" id="card-level1" onclick="navTo('level1')"><div class="lock-icon">🔒</div><div class="level-num">Level 1</div><div class="level-title">🧭 Orientasi Masalah</div><div style="font-size: 0.9rem; color: var(--text-muted);">Memindai bentuk di dunia nyata</div></div>
-            <div class="level-card locked" id="card-level2" onclick="navTo('level2')"><div class="lock-icon">🔒</div><div class="level-num">Level 2</div><div class="level-title">🔍 Explore Geometri</div><div style="font-size: 0.9rem; color: var(--text-muted);">Eksplorasi pembuktian Teorema Pythagoras</div></div>
-            <div class="level-card locked" id="card-level3" onclick="navTo('level3')"><div class="lock-icon">🔒</div><div class="level-num">Level 3</div><div class="level-title">🧩 Discover Luas</div><div style="font-size: 0.9rem; color: var(--text-muted);">Eksplorasi hubungan luas</div></div>
-            <div class="level-card locked" id="card-level4" onclick="navTo('level4')"><div class="lock-icon">🔒</div><div class="level-num">Level 4</div><div class="level-title">💡 Practice</div><div style="font-size: 0.9rem; color: var(--text-muted);">Mencoba Rumus</div></div>
-            <div class="level-card locked" id="card-level5" onclick="navTo('level5')"><div class="lock-icon">🔒</div><div class="level-num">Level 5</div><div class="level-title"><svg style="width: 1.1em; height: 1.1em; vertical-align: -0.15em; fill: var(--primary);" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 256v96c0 88.4 71.6 160 160 160h64c88.4 0 160-71.6 160-160v-96H0zm192-256C103.6 0 32 71.6 32 160v64h160V0zm32 0v224h160v-64C384 71.6 312.4 0 224 0z"/></svg> Drag and Drop</div><div style="font-size: 0.9rem; color: var(--text-muted);">Apakah selalu berlaku?</div></div>
-            <div class="level-card locked" id="card-level6" onclick="navTo('level6')"><div class="lock-icon">🔒</div><div class="level-num">Level 6</div><div class="level-title">📐 Tripel Pythagoras</div><div style="font-size: 0.9rem; color: var(--text-muted);">Laboratorium Angka</div></div>
-                <div class="level-card locked" id="card-level7" onclick="navTo('level7')"><div class="lock-icon">🔒</div><div class="level-num">Level 7</div><div class="level-title">🌍 Apply Kasus</div><div style="font-size: 0.9rem; color: var(--text-muted);">Simulasi dunia nyata</div></div>
-                <div class="level-card locked" id="card-level8" onclick="navTo('level8')"><div class="lock-icon">🔒</div><div class="level-num">Level 8</div><div class="level-title">⭐ Reflect</div><div style="font-size: 0.9rem; color: var(--text-muted);">Discovery Reflection</div></div>
+            <div class="level-card" id="card-level1" onclick="openLevel(1)"><div class="lock-icon">🔒</div><div class="level-num">Level 1</div><div class="level-title">🧭 Orientasi Masalah</div><div style="font-size: 0.9rem; color: var(--text-muted);">Memindai bentuk di dunia nyata</div></div>
+            <div class="level-card locked" id="card-level2" onclick="openLevel(2)"><div class="lock-icon">🔒</div><div class="level-num">Level 2</div><div class="level-title">🔍 Explore Geometri</div><div style="font-size: 0.9rem; color: var(--text-muted);">Eksplorasi pembuktian Teorema Pythagoras</div></div>
+            <div class="level-card locked" id="card-level3" onclick="openLevel(3)"><div class="lock-icon">🔒</div><div class="level-num">Level 3</div><div class="level-title">🧩 Discover Luas</div><div style="font-size: 0.9rem; color: var(--text-muted);">Eksplorasi hubungan luas</div></div>
+            <div class="level-card locked" id="card-level4" onclick="openLevel(4)"><div class="lock-icon">🔒</div><div class="level-num">Level 4</div><div class="level-title">💡 Practice</div><div style="font-size: 0.9rem; color: var(--text-muted);">Mencoba Rumus</div></div>
+            <div class="level-card locked" id="card-level5" onclick="openLevel(5)"><div class="lock-icon">🔒</div><div class="level-num">Level 5</div><div class="level-title"><svg style="width: 1.1em; height: 1.1em; vertical-align: -0.15em; fill: var(--primary);" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 256v96c0 88.4 71.6 160 160 160h64c88.4 0 160-71.6 160-160v-96H0zm192-256C103.6 0 32 71.6 32 160v64h160V0zm32 0v224h160v-64C384 71.6 312.4 0 224 0z"/></svg> Drag and Drop</div><div style="font-size: 0.9rem; color: var(--text-muted);">Apakah selalu berlaku?</div></div>
+            <div class="level-card locked" id="card-level6" onclick="openLevel(6)"><div class="lock-icon">🔒</div><div class="level-num">Level 6</div><div class="level-title">📐 Tripel Pythagoras</div><div style="font-size: 0.9rem; color: var(--text-muted);">Laboratorium Angka</div></div>
+                <div class="level-card locked" id="card-level7" onclick="openLevel(7)"><div class="lock-icon">🔒</div><div class="level-num">Level 7</div><div class="level-title">🌍 Apply Kasus</div><div style="font-size: 0.9rem; color: var(--text-muted);">Simulasi dunia nyata</div></div>
+                <div class="level-card locked" id="card-level8" onclick="openLevel(8)"><div class="lock-icon">🔒</div><div class="level-num">Level 8</div><div class="level-title">⭐ Reflect</div><div style="font-size: 0.9rem; color: var(--text-muted);">Discovery Reflection</div></div>
+            </div>
+            <div class="dev-credits">
+                <div class="dev-title">👩‍💻 Dikembangkan oleh</div>
+                <ol>
+                    <li>Nabila Hazmi Yusufa Putri</li>
+                    <li>Naufal Ishartono Ph.D</li>
+                    <li>Elfira Tri Khusaini</li>
+                    <li>Ahmad Amrizal Rifa'i</li>
+                </ol>
             </div>
             <button class="btn-action" style="background:var(--danger); position:absolute; bottom:20px; right:30px; font-size:0.9rem; padding: 8px 15px; z-index: 10;" onclick="resetProgress()">Reset Progress</button>
         </div>
@@ -579,7 +608,6 @@
 
         <!-- ================= LEVEL 4 ================= -->
         <div id="level4" class="page">
-            <div class="prev-bar"><button class="btn-action btn-prev" onclick="navTo('level3')">← Sebelumnya</button></div>
             <div class="canvas-area" style="height: 350px;">
                 <svg viewBox="0 0 600 350" id="svg-l4" style="overflow:visible;">
                     <g id="l4-squares"></g>
@@ -622,7 +650,6 @@
 
         <!-- ================= LEVEL 5 ================= -->
         <div id="level5" class="page">
-            <div class="prev-bar"><button class="btn-action btn-prev" onclick="navTo('level4')">← Sebelumnya</button></div>
             <div class="interaction-panel">
                 <div class="mission-label"><svg style="width: 1.2em; height: 1.2em; vertical-align: -0.2em; fill: var(--primary);" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 256v96c0 88.4 71.6 160 160 160h64c88.4 0 160-71.6 160-160v-96H0zm192-256C103.6 0 32 71.6 32 160v64h160V0zm32 0v224h160v-64C384 71.6 312.4 0 224 0z"/></svg> LEVEL 5: Drag and Drop</div>
                 <div class="question-text">Apakah Teorema Pythagoras selalu berlaku? Seret gambar bentuk/benda di bawah ini ke kotak yang tepat!</div>
@@ -649,7 +676,6 @@
 
         <!-- ================= LEVEL 6 ================= -->
         <div id="level6" class="page">
-            <div class="prev-bar"><button class="btn-action btn-prev" onclick="navTo('level5')">← Sebelumnya</button></div>
             <div class="interaction-panel">
                 <div class="mission-label">📐 LEVEL 6: Tripel Pythagoras</div>
                 <div class="question-text">Laboratorium Angka! Temukan pola bilangan yang membentuk Tripel Pythagoras (a² + b² = c²).</div>
@@ -697,7 +723,6 @@
 
         <!-- ================= LEVEL 7 ================= -->
         <div id="level7" class="page">
-            <div class="prev-bar"><button class="btn-action btn-prev" onclick="prevL7()">← Sebelumnya</button></div>
             <div class="interaction-panel">
                 <div class="mission-label">🌍 LEVEL 7: Apply</div>
                 <div class="question-text">Penerapan Teorema Pythagoras. Selesaikan simulasi ini sebelum menghitung!</div>
@@ -707,10 +732,10 @@
                 </div>
 
                 <div class="context-tabs">
-                    <div class="ctx-tab active" onclick="switchTab(1)">🪜 Tangga</div>
-                    <div class="ctx-tab" onclick="switchTab(2)">🏠 Atap Rumah</div>
-                    <div class="ctx-tab" onclick="switchTab(3)">🚢 Mercusuar</div>
-                    <div class="ctx-tab" onclick="switchTab(4)">🪁 Layang-layang</div>
+                    <div class="ctx-tab active" onclick="tabClick(1)">🪜 Tangga</div>
+                    <div class="ctx-tab" onclick="tabClick(2)">🏠 Atap Rumah</div>
+                    <div class="ctx-tab" onclick="tabClick(3)">🚢 Mercusuar</div>
+                    <div class="ctx-tab" onclick="tabClick(4)">🪁 Layang-layang</div>
                 </div>
                 
                 <!-- Shared Gradients and Patterns for Level 7 -->
@@ -993,7 +1018,6 @@
 
         <!-- ================= LEVEL 8 ================= -->
         <div id="level8" class="page">
-            <div class="prev-bar"><button class="btn-action btn-prev" onclick="navTo('level7')">← Sebelumnya</button></div>
             <div class="interaction-panel">
                 <div class="mission-label">⭐ Discovery Reflection</div>
                 <div class="question-text">Hebat! Kamu telah menyelesaikan seluruh perjalanan menemukan Teorema Pythagoras. Sekarang saatnya merefleksikan apa yang telah kamu pelajari.</div>
@@ -1038,6 +1062,12 @@
                 <button class="btn-action" style="width:100%; font-size:1.2rem; padding:15px;" onclick="finishJourney()">Selesai Pembelajaran</button>
             </div>
         </div>
+        <!-- NAVIGASI GLOBAL: urut per halaman -->
+        <div class="global-nav" id="global-nav">
+            <button class="btn-action btn-prev" id="gn-prev" onclick="goPrev()">← Sebelumnya</button>
+            <div class="gn-indicator" id="gn-indicator"></div>
+            <button class="btn-action" id="gn-next" onclick="goNext()">Lanjut ➔</button>
+        </div>
     </div>
     
     <!-- MODAL LEVEL SELESAI -->
@@ -1050,7 +1080,7 @@
             </div>
             <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 600;">Total Score</p>
             <p style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 25px;"><span id="lc-total">45</span> / 100</p>
-            <button class="btn-action" style="width: 100%;" onclick="nextLevelFromModal()">Lanjut ke Level Berikutnya ➔</button>
+            <button class="btn-action" style="width: 100%;" onclick="nextLevelFromModal()">Lanjut ➔</button>
         </div>
     </div>
 
@@ -1127,6 +1157,9 @@
             gameState.studentInfo = { name: "", absen: "", kelas: "" };
             for(let i=1; i<=7; i++) gameState.scores[i].earned = 0;
             gameState.attempts = {};
+            document.querySelectorAll('.question-block').forEach(b => { b.removeAttribute('data-completed'); b.removeAttribute('data-feedback'); });
+            document.querySelectorAll('.wrong-fb').forEach(e => e.remove());
+            currentPageIdx = 0;
             failedL5Items = new Set();
             try { localStorage.removeItem('mff_data_v2'); } catch(e){}
             
@@ -1291,6 +1324,8 @@
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById(pageId).classList.add('active');
             
+            const gnav = document.getElementById('global-nav');
+            if (gnav) gnav.classList.toggle('visible', pageId.startsWith('level'));
             const header = document.getElementById('main-header');
             if (header) {
                 if (pageId === 'identity-page') { header.style.display = 'none'; } 
@@ -1400,7 +1435,8 @@
 
         function nextLevelFromModal() {
             document.getElementById('levelCompleteModal').style.display = 'none';
-            navTo('level' + (currentCompletingLevel + 1));
+            const idx = PAGES.findIndex(p => p.level === currentCompletingLevel + 1);
+            if (idx >= 0) goToPage(idx);
         }
 
         function closeModal() {
@@ -1513,6 +1549,7 @@
             if(btnNext) {
                 btnNext.style.display = 'inline-block';
             }
+            updateNavBar();
         }
 
         // LEVEL 1 Interactions
@@ -1544,44 +1581,17 @@
             });
         }
 
-        function nextPhaseL1() {
-            document.getElementById(`l1-act${l1Phase}`).classList.remove('active'); 
-            l1Phase++;
-            
-            if(l1Phase <= 2) { 
-                document.getElementById(`l1-act${l1Phase}`).classList.add('active'); 
-                document.getElementById('l1-progressBar').style.width = `${((l1Phase - 1)/2)*100}%`; 
-                document.getElementById('l1-phaseIndicator').innerText = `Aktivitas ${l1Phase} dari 2`; 
-                document.getElementById('btnPrev-l1').style.display = 'inline-block';
-            }
-            if(l1Phase === 2) {
-                document.getElementById('l1-scene1').style.display = 'none';
-                document.getElementById('l1-scene2').style.display = 'flex';
-                const btn = document.getElementById('btnNext-l1');
-                btn.innerText = "Selesai Level 1 ➔";
-                btn.onclick = () => completeLevel(1);
-            }
-            
-            restorePhaseState(1, l1Phase);
+        function setPhaseL1(n) {
+            l1Phase = n;
+            [1, 2].forEach(i => document.getElementById(`l1-act${i}`).classList.toggle('active', i === n));
+            document.getElementById('l1-progressBar').style.width = `${((n - 1) / 2) * 100}%`;
+            document.getElementById('l1-phaseIndicator').innerText = `Aktivitas ${n} dari 2`;
+            document.getElementById('l1-scene1').style.display = (n === 1) ? 'flex' : 'none';
+            document.getElementById('l1-scene2').style.display = (n === 2) ? 'flex' : 'none';
+            restorePhaseState(1, n);
         }
-        
-        function prevPhaseL1() {
-            if(l1Phase <= 1) return;
-            document.getElementById(`l1-act${l1Phase}`).classList.remove('active');
-            l1Phase--;
-            document.getElementById(`l1-act${l1Phase}`).classList.add('active');
-            
-            document.getElementById('l1-progressBar').style.width = `${((l1Phase - 1)/2)*100}%`;
-            document.getElementById('l1-phaseIndicator').innerText = `Aktivitas ${l1Phase} dari 2`;
-            
-            if(l1Phase === 1) {
-                document.getElementById('l1-scene1').style.display = 'flex';
-                document.getElementById('l1-scene2').style.display = 'none';
-                document.getElementById('btnPrev-l1').style.display = 'none';
-            }
-            
-            restorePhaseState(1, l1Phase);
-        }
+        function nextPhaseL1() { goNext(); }
+        function prevPhaseL1() { goPrev(); }
 
         // LEVEL 2 Interactions
         const l2Slider1 = document.getElementById('l2-slider1');
@@ -1626,115 +1636,47 @@
             });
         }
 
-        function nextPhaseL2() {
-            document.getElementById(`l2-act${l2Phase}`).classList.remove('active'); 
-            l2Phase++;
-            
-            if(l2Phase <= 4) { 
-                document.getElementById(`l2-act${l2Phase}`).classList.add('active'); 
-                document.getElementById('l2-progressBar').style.width = `${((l2Phase - 1)/4)*100}%`; 
-                document.getElementById('l2-phaseIndicator').innerText = `Aktivitas ${l2Phase} dari 4`; 
-                document.getElementById('btnPrev-l2').style.display = 'inline-block';
-            }
-            if(l2Phase === 2) {
-                document.getElementById('l2-slider-wrap1').style.display = 'none'; 
-            }
-            if(l2Phase === 3) {
-                document.getElementById('l2-scene1').style.display = 'none';
-                document.getElementById('l2-scene2').style.display = 'flex';
-            }
-            if(l2Phase === 4) {
-                document.getElementById('l2-slider-wrap2').style.display = 'none'; 
-                const btn = document.getElementById('btnNext-l2');
-                btn.innerText = "Selesai Level 2 ➔";
-                btn.onclick = () => completeLevel(2);
-            }
-            restorePhaseState(2, l2Phase);
+        function setPhaseL2(n) {
+            l2Phase = n;
+            [1, 2, 3, 4].forEach(i => document.getElementById(`l2-act${i}`).classList.toggle('active', i === n));
+            document.getElementById('l2-progressBar').style.width = `${((n - 1) / 4) * 100}%`;
+            document.getElementById('l2-phaseIndicator').innerText = `Aktivitas ${n} dari 4`;
+            document.getElementById('l2-scene1').style.display = (n <= 2) ? 'flex' : 'none';
+            document.getElementById('l2-scene2').style.display = (n >= 3) ? 'flex' : 'none';
+            document.getElementById('l2-slider-wrap1').style.display = (n === 1) ? 'block' : 'none';
+            document.getElementById('l2-slider-wrap2').style.display = (n === 3) ? 'block' : 'none';
+            restorePhaseState(2, n);
         }
-        
-        function prevPhaseL2() {
-            if(l2Phase <= 1) return;
-            document.getElementById(`l2-act${l2Phase}`).classList.remove('active');
-            l2Phase--;
-            document.getElementById(`l2-act${l2Phase}`).classList.add('active');
-            
-            document.getElementById('l2-progressBar').style.width = `${((l2Phase - 1)/4)*100}%`;
-            document.getElementById('l2-phaseIndicator').innerText = `Aktivitas ${l2Phase} dari 4`;
-            
-            if(l2Phase === 1) {
-                document.getElementById('l2-slider-wrap1').style.display = 'block';
-                document.getElementById('btnPrev-l2').style.display = 'none';
-            }
-            if(l2Phase === 2) {
-                document.getElementById('l2-scene1').style.display = 'flex';
-                document.getElementById('l2-scene2').style.display = 'none';
-                document.getElementById('l2-slider-wrap1').style.display = 'none';
-                document.getElementById('btnPrev-l2').style.display = 'inline-block';
-            }
-            if(l2Phase === 3) {
-                document.getElementById('l2-slider-wrap2').style.display = 'block';
-            }
-            
-            restorePhaseState(2, l2Phase);
-        }
+        function nextPhaseL2() { goNext(); }
+        function prevPhaseL2() { goPrev(); }
 
         // LEVEL 3 Interactions
         const l3Prog = document.getElementById('l3-progressBar'), l3Ind = document.getElementById('l3-phaseIndicator'), l3Fb = document.getElementById('fb-l3'), l3FbTxt = document.getElementById('fb-txt-l3');
         const pBrown = document.getElementById('piece-brown'), pRed = document.getElementById('piece-red'), pGreen = document.getElementById('piece-green'), pYellow = document.getElementById('piece-yellow'), pBlue = document.getElementById('piece-blue'), l3LblA = document.getElementById('label-a'), l3LblB = document.getElementById('label-b'), l3LblC = document.getElementById('label-c');
         
-        function nextPhaseL3() {
-            document.getElementById(`l3-act${l3Phase}`).classList.remove('active'); 
-            l3Phase++;
-
-            if(l3Phase <= 4) { 
-                document.getElementById(`l3-act${l3Phase}`).classList.add('active'); 
-                l3Prog.style.width = `${((l3Phase - 1)/4)*100}%`; 
-                l3Ind.innerText = `Aktivitas ${l3Phase + 4} dari 8`; 
-                document.getElementById('btnPrev-l3').style.display = 'inline-block';
-            }
-            
-            if(l3Phase === 2) { 
-                document.getElementById('mathAnimText').style.opacity = "0"; 
-                pBrown.classList.remove('highlight-shape'); pBrown.style.stroke = "#ffffff"; pBrown.style.strokeWidth = "1.5px"; 
-                l3LblA.innerHTML = "a&sup2;"; l3LblB.innerHTML = "b&sup2;"; 
-                document.getElementById('l3-sliderUI').style.display = "block"; 
-            }
-            if(l3Phase === 4) {
-                document.getElementById('l3-sliderUI').style.display = "none"; 
-            }
-            
-            restorePhaseState(3, l3Phase);
-        }
-        
-        function prevPhaseL3() {
-            if(l3Phase <= 1) return;
-            document.getElementById(`l3-act${l3Phase}`).classList.remove('active');
-            l3Phase--;
-            document.getElementById(`l3-act${l3Phase}`).classList.add('active');
-            
-            document.getElementById('l3-progressBar').style.width = `${((l3Phase - 1)/4)*100}%`;
-            document.getElementById('l3-phaseIndicator').innerText = `Aktivitas ${l3Phase + 4} dari 8`;
-            
-            if(l3Phase === 1) {
-                document.getElementById('btnPrev-l3').style.display = 'none';
-                document.getElementById('mathAnimText').style.opacity = "1"; 
+        function setPhaseL3(n) {
+            l3Phase = n;
+            [1, 2, 3, 4].forEach(i => document.getElementById(`l3-act${i}`).classList.toggle('active', i === n));
+            const done4 = document.getElementById('l3-act4').getAttribute('data-completed') === 'true';
+            l3Prog.style.width = (n === 4 && done4) ? '100%' : `${((n - 1) / 4) * 100}%`;
+            l3Ind.innerText = `Aktivitas ${n + 4} dari 8`;
+            const mt = document.getElementById('mathAnimText');
+            if (n === 1) {
+                mt.innerHTML = "sisi &times; sisi = a &times; a"; mt.style.opacity = "1";
                 l3LblA.innerHTML = "a"; l3LblB.innerHTML = "b";
-                document.getElementById('l3-sliderUI').style.display = "none";
+            } else {
+                pBrown.classList.remove('highlight-shape'); pBrown.style.stroke = "#ffffff"; pBrown.style.strokeWidth = "1.5px";
+                l3LblA.innerHTML = "a&sup2;"; l3LblB.innerHTML = "b&sup2;";
+                if (n === 4 && done4) {
+                    mt.innerHTML = "<tspan style='font-size:24px;'>a&sup2; + b&sup2; = c&sup2;</tspan>"; mt.style.opacity = "1";
+                } else { mt.style.opacity = "0"; }
             }
-            if(l3Phase === 2) {
-                document.getElementById('btnPrev-l3').style.display = 'inline-block';
-                document.getElementById('mathAnimText').style.opacity = "0"; 
-                pBrown.classList.remove('highlight-shape'); pBrown.style.stroke = "#ffffff"; pBrown.style.strokeWidth = "1.5px"; 
-                l3LblA.innerHTML = "a&sup2;"; l3LblB.innerHTML = "b&sup2;"; 
-                document.getElementById('l3-sliderUI').style.display = "block"; 
-            }
-            if(l3Phase === 3) {
-                document.getElementById('l3-sliderUI').style.display = "block"; 
-            }
-            
-            restorePhaseState(3, l3Phase);
+            document.getElementById('l3-sliderUI').style.display = (n === 2 || n === 3) ? 'block' : 'none';
+            restorePhaseState(3, n);
         }
-        
+        function nextPhaseL3() { goNext(); }
+        function prevPhaseL3() { goPrev(); }
+
         const expSlider = document.getElementById('expSlider');
         if(expSlider) {
             expSlider.addEventListener('input', function() {
@@ -1763,7 +1705,7 @@
 
                 const btn = document.getElementById('btnNext-l3');
                 btn.innerText = "Selesai Level 3 ➔";
-                btn.onclick = () => completeLevel(3);
+                btn.onclick = () => completeLevel(3); updateNavBar();
                 btn.style.display = "inline-block";
             } else {
                 gameState.attempts['l3_q4'] = true;
@@ -1831,7 +1773,7 @@
                 let sqB = `<rect x="${oX - (b*scale)}" y="${oY - (b*scale)}" width="${b*scale}" height="${b*scale}" fill="rgba(16, 185, 129, 0.15)" stroke="var(--success)"/>`;
                 
                 document.getElementById('l4-squares').innerHTML = sqA + sqB + sqC;
-                document.getElementById('btnNextL4').style.display = 'inline-block';
+                document.getElementById('btnNextL4').style.display = 'inline-block'; updateNavBar();
             } else {
                 gameState.attempts['l4'] = true;
                 fb.className = 'feedback-box error'; fbIcon.innerText = '💡'; fbTxt.innerText = 'Hint: Coba hitung kembali menggunakan hubungan luas persegi (a² + b² = c²).'; fb.style.display = 'flex';
@@ -1852,7 +1794,7 @@
                 
                 if(l5CorrectItems === 7) { 
                     fb.className = 'feedback-box success'; fbIcon.innerText = '🌟'; fbTxt.innerText = 'Mission Complete! Kamu berhasil mengklasifikasikan semuanya dengan benar.'; fb.style.display = 'flex'; createConfetti(); 
-                    document.getElementById('btnNextL5').style.display = 'inline-block';
+                    document.getElementById('btnNextL5').style.display = 'inline-block'; updateNavBar();
                 }
             } else {
                 failedL5Items.add(draggable.id);
@@ -1940,13 +1882,14 @@
             if (isOld) { gameState.attempts['l6_syn'] = true; fb.className = 'feedback-box error'; fbIcon.innerText = '⚠️'; fbTxt.innerText = 'Itu adalah tripel yang sudah kita temukan. Buatlah kombinasi angka barumu sendiri!'; fb.style.display = 'flex'; return; }
             if (a*a + b*b === c*c) { 
                 fb.className = 'feedback-box success'; fbIcon.innerText = '🎉'; fbTxt.innerText = `Pembuktian Berhasil! Kamu mensintesis tripel barumu sendiri: ${a}² + ${b}² = ${c}² (${a*a} + ${b*b} = ${c*c})`; fb.style.display = 'flex'; createConfetti(); 
-            document.getElementById('btnNextL6').style.display = 'inline-block';
+            document.getElementById('btnNextL6').style.display = 'inline-block'; updateNavBar();
             } 
             else { gameState.attempts['l6_syn'] = true; fb.className = 'feedback-box error'; fbIcon.innerText = '❌'; fbTxt.innerText = `${a}² + ${b}² = ${a*a+b*b}. Sedangkan ${c}² = ${c*c}. Pembuktian salah, silakan cari pola yang benar!`; fb.style.display = 'flex'; }
         }
 
         // --- LEVEL 7 UPDATE FUNCTIONS ---
         function checkL7Completion() {
+            updateNavBar();
             if (gameState.attempts['l7_t1_solved'] && gameState.attempts['l7_t2_solved'] && 
                 gameState.attempts['l7_t3_solved'] && gameState.attempts['l7_t4_solved']) {
                 document.getElementById('btn-l7-finish').style.display = 'inline-block';
@@ -2277,7 +2220,87 @@
             });
         }
 
+        // ================= NAVIGASI URUT PER HALAMAN =================
+        // Setiap aktivitas / tab dihitung sebagai satu halaman. Total 18 halaman.
+        const PAGES = [];
+        [[1, 2], [2, 4], [3, 4]].forEach(([lv, n]) => { for (let i = 1; i <= n; i++) PAGES.push({ level: lv, phase: i }); });
+        [4, 5, 6].forEach(lv => PAGES.push({ level: lv }));
+        for (let t = 1; t <= 4; t++) PAGES.push({ level: 7, tab: t });
+        PAGES.push({ level: 8 });
+        let currentPageIdx = 0;
+
+        function isShown(id) { const el = document.getElementById(id); return !!el && el.style.display === 'inline-block'; }
+
+        function isPageDone(p) {
+            if (!p) return false;
+            if (p.level < gameState.unlockedLevel) return true;
+            switch (p.level) {
+                case 1: case 2: case 3:
+                    return document.getElementById(`l${p.level}-act${p.phase}`).getAttribute('data-completed') === 'true';
+                case 4: return isShown('btnNextL4');
+                case 5: return isShown('btnNextL5');
+                case 6: return isShown('btnNextL6');
+                case 7:
+                    if (p.tab === 4) return [1, 2, 3, 4].every(t => gameState.attempts[`l7_t${t}_solved`]);
+                    return !!gameState.attempts[`l7_t${p.tab}_solved`];
+                default: return true;
+            }
+        }
+
+        function updateNavBar() {
+            const prev = document.getElementById('gn-prev'), next = document.getElementById('gn-next'), ind = document.getElementById('gn-indicator');
+            const p = PAGES[currentPageIdx];
+            if (!prev || !p) return;
+            const isLast = currentPageIdx === PAGES.length - 1;
+            const done = isPageDone(p);
+            prev.disabled = currentPageIdx === 0;
+            next.style.visibility = isLast ? 'hidden' : 'visible';
+            next.disabled = !done;
+            next.title = done ? '' : 'Selesaikan aktivitas ini terlebih dahulu';
+            ind.innerHTML = `Halaman ${currentPageIdx + 1} / ${PAGES.length}` + ((!done && !isLast) ? `<div class="gn-hint">Selesaikan aktivitas untuk lanjut</div>` : '');
+        }
+
+        function goToPage(idx) {
+            const p = PAGES[idx];
+            if (!p || p.level > gameState.unlockedLevel) return;
+            currentPageIdx = idx;
+            navTo('level' + p.level);
+            if (p.level === 1) setPhaseL1(p.phase);
+            else if (p.level === 2) setPhaseL2(p.phase);
+            else if (p.level === 3) setPhaseL3(p.phase);
+            else if (p.level === 7) switchTab(p.tab);
+            updateNavBar();
+            window.scrollTo(0, 0);
+        }
+
+        function goPrev() {
+            if (currentPageIdx > 0) goToPage(currentPageIdx - 1);
+        }
+
+        function goNext() {
+            const p = PAGES[currentPageIdx], nextP = PAGES[currentPageIdx + 1];
+            if (!p || !nextP || !isPageDone(p)) return;
+            // Halaman terakhir sebuah level: hitung skor level (sekali saja), lalu lanjut ke halaman berikutnya
+            if (nextP.level !== p.level && gameState.unlockedLevel === p.level) { completeLevel(p.level); return; }
+            goToPage(currentPageIdx + 1);
+        }
+
+        function openLevel(n) {
+            if (n > gameState.unlockedLevel) return;
+            const idx = PAGES.findIndex(p => p.level === n);
+            if (idx >= 0) goToPage(idx);
+        }
+
+        function tabClick(n) {
+            if (gameState.unlockedLevel <= 7) {
+                for (let t = 1; t < n; t++) if (!gameState.attempts[`l7_t${t}_solved`]) return;
+            }
+            const idx = PAGES.findIndex(p => p.level === 7 && p.tab === n);
+            if (idx >= 0) goToPage(idx);
+        }
+
         // Ekspos fungsi ke global (window)
+        window.goNext = goNext; window.goPrev = goPrev; window.openLevel = openLevel; window.tabClick = tabClick;
         window.submitIdentity = submitIdentity;
         window.navTo = navTo;
         window.resetProgress = resetProgress;
