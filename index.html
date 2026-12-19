@@ -759,7 +759,7 @@
             </div>
             <div class="interaction-panel">
                 <div class="mission-label">💡 LEVEL 4: Practice (Mencoba Rumus)</div>
-                <div class="question-text">Buktikan bahwa rumus a² + b² = c² benar pada berbagai ukuran! Geser slider untuk mengubah panjang sisi, dan amati luas perseginya.</div>
+                <div class="question-text">Buktikan bahwa rumus a² + b² = c² benar pada beberapa ukuran segitiga berikut! Geser slider untuk memilih ukuran, lalu amati luas perseginya.</div>
                 <div class="l4-grid">
                     <div>
                         <div class="control-group">
@@ -1243,7 +1243,7 @@
                     <div class="about-level"><div class="num">1</div><div><strong>Orientasi Masalah</strong><span>Mengenali segitiga siku-siku dan sisi miring sebagai sisi terpanjang pada kapal dan tangga.</span></div></div>
                     <div class="about-level"><div class="num">2</div><div><strong>Explore Geometri</strong><span>Menyusun segitiga menjadi trapesium dan persegi untuk melihat hubungan luasnya.</span></div></div>
                     <div class="about-level"><div class="num">3</div><div><strong>Discover Luas</strong><span>Memindahkan kepingan persegi a dan b ke persegi c, lalu siswa menuliskan rumusnya sendiri.</span></div></div>
-                    <div class="about-level"><div class="num">4</div><div><strong>Practice</strong><span>Mencoba rumus untuk menghitung panjang sisi miring pada berbagai ukuran.</span></div></div>
+                    <div class="about-level"><div class="num">4</div><div><strong>Practice</strong><span>Mencoba rumus untuk menghitung panjang sisi miring pada beberapa ukuran yang telah ditentukan.</span></div></div>
                     <div class="about-level"><div class="num">5</div><div><strong>Drag and Drop</strong><span>Memilah kasus yang boleh dan tidak boleh memakai Teorema Pythagoras.</span></div></div>
                     <div class="about-level"><div class="num">6</div><div><strong>Tripel Pythagoras</strong><span>Menemukan pola bilangan seperti 3-4-5 dan membuat tripel sendiri.</span></div></div>
                     <div class="about-level"><div class="num">7</div><div><strong>Apply Kasus</strong><span>Menerapkan teorema pada tangga, atap rumah, mercusuar, dan layang-layang.</span></div></div>
@@ -2471,9 +2471,13 @@
                         inp.type = 'hidden'; inp.name = k; inp.value = String(payload[k]);
                         form.appendChild(inp);
                     });
+                    let settled = false;
+                    const cleanup = () => { setTimeout(() => { form.remove(); iframe.remove(); }, 500); };
+                    // Sukses hanya jika server benar-benar merespons (iframe selesai dimuat)
+                    iframe.addEventListener('load', () => { if (settled) return; settled = true; cleanup(); resolve(); });
+                    setTimeout(() => { if (settled) return; settled = true; cleanup(); reject(new Error('Tidak ada respons dari server (kemungkinan diblokir atau URL salah).')); }, 10000);
                     document.body.appendChild(iframe); document.body.appendChild(form);
                     form.submit();
-                    setTimeout(() => { form.remove(); iframe.remove(); resolve(); }, 3000);
                 } catch (err) { reject(err); }
             });
 
@@ -2483,7 +2487,7 @@
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
                 body: bodyString
             }).then(onSuccess).catch((err1) => {
-                console.warn("fetch gagal, mencoba jalur form:", err1);
+                console.info("Jalur fetch tidak tersedia, memakai jalur form cadangan.");
                 sendViaForm().then(onSuccess).catch(onFail);
             });
         }
