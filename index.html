@@ -1949,8 +1949,12 @@
             
             document.getElementById('l4-val-a').innerText = a; 
             document.getElementById('l4-val-b').innerText = b;
+            // Label gambar mengikuti slider: a dan b berisi angka, c kembali "?" sampai dijawab benar
+            document.getElementById('l4-lbl-a').textContent = 'a = ' + a;
+            document.getElementById('l4-lbl-b').textContent = 'b = ' + b;
+            document.getElementById('l4-lbl-c').textContent = 'c = ?';
             
-            const scale = 11, originX = 250, originY = 220, endX = originX + (a * scale), endY = originY - (b * scale);
+            const scale = 11, originX = 250, originY = 240, endX = originX + (a * scale), endY = originY - (b * scale);
             
             document.getElementById('l4-tri').setAttribute('points', `${originX},${originY} ${endX},${originY} ${originX},${endY}`);
             document.getElementById('l4-right-angle').setAttribute('points', `${originX+15},${originY} ${originX+15},${originY-15} ${originX},${originY-15}`);
@@ -1986,13 +1990,14 @@
                 fbTxt.innerHTML = `Tepat sekali! Prediksimu benar.<br><span style="color:var(--primary); font-weight:700;">Bukti: ${a}² + ${b}² = ${trueC}²</span>`; 
                 fb.style.display = 'flex'; createConfetti();
                 
-                const scale = 11, oX = 250, oY = 220, angle = Math.atan2(b, a) * 180 / Math.PI, cLength = trueC * scale;
-                const sqC = `<rect x="${oX}" y="${oY - (b*scale)}" width="${cLength}" height="${cLength}" transform="rotate(${angle}, ${oX}, ${oY - (b*scale)})" fill="rgba(79, 70, 229, 0.15)" stroke="var(--primary)"/>`;
+                const scale = 11, oX = 250, oY = 240, angle = Math.atan2(b, a) * 180 / Math.PI, cLength = trueC * scale;
+                const sqC = `<rect x="${oX}" y="${oY - (b*scale) - cLength}" width="${cLength}" height="${cLength}" transform="rotate(${angle}, ${oX}, ${oY - (b*scale)})" fill="rgba(79, 70, 229, 0.15)" stroke="var(--primary)"/>`;
                 
                 let sqA = `<rect x="${oX}" y="${oY}" width="${a*scale}" height="${a*scale}" fill="rgba(16, 185, 129, 0.15)" stroke="var(--success)"/>`;
                 let sqB = `<rect x="${oX - (b*scale)}" y="${oY - (b*scale)}" width="${b*scale}" height="${b*scale}" fill="rgba(16, 185, 129, 0.15)" stroke="var(--success)"/>`;
                 
                 document.getElementById('l4-squares').innerHTML = sqA + sqB + sqC;
+                document.getElementById('l4-lbl-c').textContent = 'c = ' + trueC;
                 document.getElementById('btnNextL4').style.display = 'inline-block'; updateNavBar();
             } else {
                 gameState.attempts['l4'] = true;
