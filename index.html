@@ -337,7 +337,9 @@
                     </div>
                 </div>
                 <button class="btn-help" onclick="openAbout()" aria-label="Tentang PythaQuest" title="Tentang PythaQuest">?</button>
-                <button class="btn-home" onclick="navTo('home')">🏠 Beranda</button>
+                <button class="btn-home" id="btn-sfx" onclick="toggleSfx()" title="Efek suara" aria-label="Efek suara" style="padding:8px 12px;">🔊</button>
+                <button class="btn-home" id="btn-music" onclick="toggleMusic()" title="Musik latar" aria-label="Musik latar" style="padding:8px 12px;">🎵</button>
+                <button class="btn-home" onclick="navTo('home')" title="Beranda" aria-label="Beranda" style="padding:8px 12px;">🏠 Beranda</button>
             </div>
         </div>
 
@@ -2636,6 +2638,175 @@
         window.finishJourney = finishJourney;
         window.nextLevelFromModal = nextLevelFromModal;
         window.closeModal = closeModal;
+
+        // ================= AUDIO: efek suara & musik latar (100% dibuat dari kode, tanpa file audio) =================
+        const PQAudio = (() => {
+            let ctx = null, sfxGain = null, musicBus = null;
+            let sfxOn = true, musicOn = false;
+            let timer = null, nextT = 0, step = 0, confettiCount = 0;
+            try {
+                if (localStorage.getItem('pq_sfx') === '0') sfxOn = false;
+                if (localStorage.getItem('pq_music') === '1') musicOn = true;
+            } catch (e) {}
+
+            function init() {
+                try {
+                    if (!ctx) {
+                        const AC = window.AudioContext || window.webkitAudioContext;
+                        if (!AC) return false;
+                        ctx = new AC();
+                        sfxGain = ctx.createGain(); sfxGain.gain.value = 0.9; sfxGain.connect(ctx.destination);
+                        musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(ctx.destination);
+                        if (musicOn) startMusic();
+                    }
+                    if (ctx.state === 'suspended') ctx.resume();
+                    return true;
+                } catch (e) { return false; }
+            }
+
+            function tone(freq, t, dur, type, vol, dest, attack) {
+                const o = ctx.createOscillator(), g = ctx.createGain();
+                o.type = type; o.frequency.setValueAtTime(freq, t);
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(vol, t + (attack || 0.005));
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                o.connect(g); g.connect(dest);
+                o.start(t); o.stop(t + dur + 0.05);
+            }
+
+            function play(name) {
+                if (!sfxOn || !init()) return;
+                try {
+                    const t = ctx.currentTime + 0.01, d = sfxGain;
+                    switch (name) {
+                        case 'click':
+                            tone(880, t, 0.06, 'sine', 0.07, d); break;
+                        case 'correct':
+                            tone(523.25, t, 0.16, 'triangle', 0.16, d);
+                            tone(783.99, t + 0.11, 0.28, 'triangle', 0.16, d); break;
+                        case 'wrong':
+                            tone(233.08, t, 0.18, 'triangle', 0.13, d);
+                            tone(196.00, t + 0.14, 0.30, 'triangle', 0.13, d); break;
+                        case 'fanfare':
+                            [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, t + i * 0.07, 0.35, 'triangle', 0.12, d));
+                            tone(2093, t + 0.35, 0.4, 'sine', 0.04, d); break;
+                        case 'levelup':
+                            [523.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => tone(f, t + i * 0.11, 0.45, 'triangle', 0.13, d));
+                            tone(1046.5, t + 0.55, 0.7, 'sine', 0.07, d); break;
+                    }
+                } catch (e) {}
+            }
+
+            // --- Musik latar: progresi C - Am - F - G, tempo santai 84 bpm, pad lembut + bass + arpeggio ala marimba ---
+            const EIGHTH = 60 / 84 / 2;
+            const CH = [
+                { root: 130.81, pad: [261.63, 329.63, 392.00], arp: [523.25, 659.25, 783.99, 1046.50] },
+                { root: 110.00, pad: [220.00, 261.63, 329.63], arp: [440.00, 523.25, 659.25, 880.00] },
+                { root:  87.31, pad: [174.61, 220.00, 261.63], arp: [349.23, 440.00, 523.25, 698.46] },
+                { root:  98.00, pad: [196.00, 246.94, 293.66], arp: [392.00, 493.88, 587.33, 783.99] }
+            ];
+            const PAT = [[0, 1, 2, 1, 3, 2, 1, 2], [2, 1, 0, 1, 2, 3, 2, 1]];
+            function playStep(s, t) {
+                const bar = Math.floor(s / 8) % 4, pos = s % 8, c = CH[bar];
+                if (pos === 0) {
+                    c.pad.forEach(f => tone(f, t, EIGHTH * 8, 'sine', 0.05, musicBus, 0.8));
+                    tone(c.root, t, EIGHTH * 3.5, 'sine', 0.10, musicBus, 0.02);
+                }
+                if (pos === 4) tone(c.root, t, EIGHTH * 3, 'sine', 0.08, musicBus, 0.02);
+                if ((s * 7) % 11 !== 3) tone(c.arp[PAT[Math.floor(s / 8) % 2][pos]], t, 0.45, 'triangle', 0.05, musicBus, 0.01);
+            }
+            function startMusic() {
+                if (!ctx || timer) return;
+                nextT = ctx.currentTime + 0.15; step = 0;
+                musicBus.gain.cancelScheduledValues(ctx.currentTime);
+                musicBus.gain.setValueAtTime(musicBus.gain.value, ctx.currentTime);
+                musicBus.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 1.2);
+                const tick = () => {
+                    if (nextT < ctx.currentTime) nextT = ctx.currentTime + 0.05;
+                    while (nextT < ctx.currentTime + 0.6) { playStep(step, nextT); nextT += EIGHTH; step++; }
+                };
+                tick(); timer = setInterval(tick, 200);
+            }
+            function stopMusic() {
+                if (timer) { clearInterval(timer); timer = null; }
+                if (ctx && musicBus) {
+                    musicBus.gain.cancelScheduledValues(ctx.currentTime);
+                    musicBus.gain.setValueAtTime(musicBus.gain.value, ctx.currentTime);
+                    musicBus.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
+                }
+            }
+
+            function updateButtons() {
+                const b1 = document.getElementById('btn-sfx'), b2 = document.getElementById('btn-music');
+                const slashed = ic => '<span style="position:relative;display:inline-block;">' + ic + '<span style="position:absolute;left:-3px;right:-3px;top:50%;height:2.5px;margin-top:-1px;background:#ef4444;border-radius:2px;transform:rotate(45deg);"></span></span>';
+                if (b1) { b1.innerHTML = sfxOn ? '🔊' : slashed('🔊'); b1.style.opacity = sfxOn ? '1' : '0.75'; b1.setAttribute('aria-pressed', sfxOn); }
+                if (b2) { b2.innerHTML = musicOn ? '🎵' : slashed('🎵'); b2.style.opacity = musicOn ? '1' : '0.75'; b2.setAttribute('aria-pressed', musicOn); }
+            }
+            function save() { try { localStorage.setItem('pq_sfx', sfxOn ? '1' : '0'); localStorage.setItem('pq_music', musicOn ? '1' : '0'); } catch (e) {} }
+            function toggleSfx() { sfxOn = !sfxOn; save(); updateButtons(); if (sfxOn) play('click'); }
+            function toggleMusic() {
+                musicOn = !musicOn; save(); updateButtons();
+                if (musicOn) { if (init()) startMusic(); } else stopMusic();
+            }
+            document.addEventListener('visibilitychange', () => {
+                if (!ctx) return;
+                if (document.hidden) ctx.suspend(); else if (sfxOn || musicOn) ctx.resume();
+            });
+            updateButtons();
+            return { init, play, toggleSfx, toggleMusic, bump: () => { confettiCount++; }, confetti: () => confettiCount };
+        })();
+        window.toggleSfx = PQAudio.toggleSfx;
+        window.toggleMusic = PQAudio.toggleMusic;
+
+        // Aktifkan audio pada sentuhan pertama (syarat browser) dan bunyi klik untuk tombol
+        document.addEventListener('pointerdown', () => PQAudio.init(), { passive: true });
+        document.addEventListener('click', e => {
+            const t = e.target.closest('button, .level-card, .ctx-tab');
+            if (!t || t.disabled || t.classList.contains('option-btn') || t.classList.contains('locked')) return;
+            PQAudio.play('click');
+        });
+
+        // Sambungkan efek suara ke fungsi yang sudah ada tanpa mengubah logika penilaian
+        (function hookSounds() {
+            const wrap = (name, fn) => { const o = window[name]; if (typeof o === 'function') window[name] = function () { return fn.call(this, o, arguments); }; };
+
+            wrap('wrongAnswer', (o, a) => { PQAudio.play('wrong'); return o.apply(null, a); });
+            wrap('correctAnswerHandler', (o, a) => { PQAudio.play('correct'); return o.apply(null, a); });
+            wrap('createConfetti', (o, a) => { PQAudio.bump(); PQAudio.play('fanfare'); return o.apply(null, a); });
+            wrap('completeLevel', (o, a) => { const r = o.apply(null, a); PQAudio.play('levelup'); return r; });
+
+            const wrapFeedback = (name, fbId) => wrap(name, (o, a) => {
+                const c0 = PQAudio.confetti();
+                const r = o.apply(null, a);
+                const fb = document.getElementById(fbId);
+                if (fb && fb.style.display === 'flex') {
+                    if (fb.classList.contains('error')) PQAudio.play('wrong');
+                    else if (fb.classList.contains('success') && PQAudio.confetti() === c0) PQAudio.play('correct');
+                }
+                return r;
+            });
+            wrapFeedback('checkL4', 'fb-l4');
+            wrapFeedback('checkFormula', 'fb-l3');
+            wrapFeedback('checkSynthesis', 'fb-l6');
+            wrapFeedback('checkL7T1', 'fb-l7-t1');
+            wrapFeedback('checkL7T2', 'fb-l7-t2');
+            wrapFeedback('checkL7T3', 'fb-l7-t3');
+            wrapFeedback('checkL7T4', 'fb-l7-t4');
+
+            wrap('checkTriple', (o, a) => {
+                const r = o.apply(null, a);
+                const el = document.getElementById('res-' + a[0]);
+                if (el) { if (el.innerText.indexOf('✔') > -1) PQAudio.play('correct'); else if (el.innerText.indexOf('❌') > -1) PQAudio.play('wrong'); }
+                return r;
+            });
+            wrap('handleLevel5Drop', (o, a) => {
+                const before = l5CorrectItems, c0 = PQAudio.confetti();
+                const r = o.apply(null, a);
+                if (l5CorrectItems > before) { if (PQAudio.confetti() === c0) PQAudio.play('correct'); }
+                else PQAudio.play('wrong');
+                return r;
+            });
+        })();
     </script>
 </body>
 </html>
